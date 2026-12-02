@@ -112,10 +112,12 @@ Is `2 + 2 = 5` a proposition?  Can you prove it?
 example : 2 + 2 = 4 := rfl
 example : Nat := 2 + 2
 example : Bool := true
+def two_is_nat : Nat := 2 
+theorem two_plus_to : 2 + 2 = 4 := by rfl
 
 /-
 __Checkpoint 2__  Predict the types of the following three expressions,
-then check them.  Which familiar functions are they?  Notice that the second and
+then check them.  Which familiar functions  are they?  Notice that the second and
 third mention `Prop` in the binder: they are *polymorphic* in a proposition `P`,
 exactly like the polymorphic functions of the previous lab were polymorphic in a type.
 -/
@@ -155,6 +157,7 @@ In term mode, an inhabitant of this type is the identity function:
 
 def id_term_data {A : Type} : A → A :=
   fun a => a
+
 
 /-
 When interpreting the type A → A as a logic proposition, it turns out to be a tautology:
@@ -225,7 +228,8 @@ __Checkpoint 3__  Prove the K combinator in tactic mode.
 -/
 
 theorem k_tac {P Q : Prop} : P → Q → P := by
-  sorry
+  intro p q
+  exact p
 
 
 /-
@@ -293,8 +297,8 @@ It is inhabited by functions that take as input an element `a : A` and a functio
 `f : A → B`, and return an element of type `B`. Constructing such term is easy.
 -/
 
-theorem mp_term_data {A B : Prop} : A → (A → B) → B :=
-  sorry
+theorem mp_term_data {A B : Prop} : A → (A → B) → B := 
+  fun a b => b a
 
 /-
 In logic, the type above is a proposition known as **modus ponens**:
@@ -306,11 +310,12 @@ Write proofs (both in term mode and tactic mode) for it.
 -/
 
 theorem mp_term {P Q : Prop} : P → (P → Q) → Q :=
-  sorry
+  fun p q => q p
 
 theorem mp_tac {P Q : Prop} : P → (P → Q) → Q := by
-  sorry
-
+  intro p q 
+  apply q 
+  exact p
 
 end Implication
 
@@ -471,7 +476,7 @@ __Checkpoint 5__ Check that the same proofs hold when switching from types to pr
 -/
 
 theorem and_swap_term {P Q : Prop} : P ∧ Q → Q ∧ P :=
-  sorry
+  
 
 theorem and_swap_tac {P Q : Prop} : P ∧ Q → Q ∧ P := by
   sorry
