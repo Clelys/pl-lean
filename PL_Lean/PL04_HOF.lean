@@ -702,9 +702,7 @@ whenever **all** the elements in the range `0,...,n-1` satisfy `p`.
 -/
 
 def allBelow (p : Nat → Bool) (n : Nat) : Bool :=
-  match n with
-  | 0 => false
-  |
+  sorry
 
 example : allBelow (fun i => eqN (addN i 0) i) 50 = true := by sorry
 example : allBelow (fun i => eqN (doubleN i) i) 10 = false := by sorry
@@ -731,10 +729,12 @@ __Exercise (difficulty: 1/4)__ Define `repeatAdd k a`, which returns a function 
 -/
 
 def repeatAdd (k a : Nat) : Nat → Nat :=
-  sorry
+  fun x => match k with 
+    | 0 => x
+    | k' + 1 => repeatAdd k' a (x + a)
 
-example : repeatAdd 3 5 10 = 25 := by sorry
-example : repeatAdd 0 5 10 = 10 := by sorry
+example : repeatAdd 3 5 10 = 25 := by rfl
+example : repeatAdd 0 5 10 = 10 := by rfl
 
 /-
 __Exercise (difficulty: 1/4)__ Prove theorem `repeatAdd_succ_left`. Hint: you do not need induction.
@@ -742,6 +742,7 @@ __Exercise (difficulty: 1/4)__ Prove theorem `repeatAdd_succ_left`. Hint: you do
 
 theorem repeatAdd_succ_left (a b c : Nat) : repeatAdd (a+1) b c = addN (repeatAdd a b c) b := by
   sorry
+  
 
 /-
 __Exercise (difficulty: 2/4)__ Prove the following equivalence between `repeatAdd` and `mulN`.
